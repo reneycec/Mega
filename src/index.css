@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0C71C3;
+  --color-on-primary: #FFFFFF;
+  --color-deep: #0F4C5C;
+  --color-on-deep: #FFFFFF;
+  --color-teal: #68B6BB;
+  --color-on-teal: #1B2B34;
+  --color-mist: #EAF5F6;
+  --color-on-mist: #1B2B34;
+  --color-surface: #FFFFFF;
+  --color-on-surface: #1B2B34;
+  --color-surface-variant: #F9FDFF;
+  --color-on-surface-variant: #394953;
+  --color-outline: #9FB8BD;
+  --color-outline-variant: #C9DADD;
+  --color-brand-pink: #FF7ABC;
+  --color-brand-sky: #67B8D8;
+  --color-product-green: #2E9E5B;
+  --color-product-red: #D43A3A;
+  --color-product-red-dark: #7A1F1F;
+  --color-whatsapp: #1E7E45;
+  --color-whatsapp-hover: #186839;
+  --color-error: #BA1A1A;
+
+  --radius-input: 8px;
+  --radius-button: 10px;
+  --radius-card: 20px;
+  --radius-panel: 24px;
+  --radius-hero-card: 28px;
+
+  --font-display: "Montserrat", sans-serif;
+  --font-headline: "Montserrat", sans-serif;
+  --font-logo: "Montserrat", sans-serif;
+  --font-caption: "Montserrat", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+  --font-label: "Open Sans", sans-serif;
+
+  --shadow-hero: 0 18px 50px rgba(15, 76, 92, 0.14);
+  --shadow-card: 0 10px 30px rgba(15, 76, 92, 0.08);
+  --shadow-panel: 0 14px 40px rgba(15, 76, 92, 0.18);
+  --shadow-fab: 0 14px 34px rgba(15, 76, 92, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

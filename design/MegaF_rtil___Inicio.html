@@ -1,0 +1,753 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MegaFértil · Soluciones para reproducción asistida</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="265282a7b29ac91f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0C71C3',
+        'on-primary': '#FFFFFF',
+        'deep': '#0F4C5C',
+        'on-deep': '#FFFFFF',
+        'teal': '#68B6BB',
+        'on-teal': '#1B2B34',
+        'mist': '#EAF5F6',
+        'on-mist': '#1B2B34',
+        'surface': '#FFFFFF',
+        'on-surface': '#1B2B34',
+        'surface-variant': '#F9FDFF',
+        'on-surface-variant': '#394953',
+        'outline': '#9FB8BD',
+        'outline-variant': '#C9DADD',
+        'brand-pink': '#FF7ABC',
+        'brand-sky': '#67B8D8',
+        'product-green': '#2E9E5B',
+        'product-red': '#D43A3A',
+        'product-red-dark': '#7A1F1F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#2E9E5B',
+        'on-success': '#242424',
+      },
+      borderRadius: {
+        'input': '8px',
+        'button': '10px',
+        'card': '20px',
+        'panel': '24px',
+        'hero-card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'column-gap': '48px',
+        'section-md': '72px',
+        'section-lg': '80px',
+      },
+      fontFamily: {
+        'display': ['"Montserrat"', 'sans-serif'],
+        'headline': ['"Montserrat"', 'sans-serif'],
+        'body': ['"Open Sans"', 'sans-serif'],
+        'label': ['"Open Sans"', 'sans-serif'],
+        'logo': ['"Montserrat"', 'sans-serif'],
+        'caption': ['"Montserrat"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-md': ['42px', { lineHeight: '48px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-md-mobile': ['30px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '800' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['20px', { lineHeight: '31px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['19px', { lineHeight: '31px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-base': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['14px', { lineHeight: '20px', letterSpacing: '1.68px', fontWeight: '700' }],
+        'logo-text': ['14px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '800' }],
+        'caption': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&amp;family=Open+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- 1. Barra de navegación superior -->
+  <header class="sticky top-0 z-40 bg-surface border-b-[4px] border-teal">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <!-- Logotipo -->
+      <a href="#inicio" aria-label="MegaFértil, productos para reproducción asistida" class="inline-flex items-center gap-gutter-sm shrink-0 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 rounded-input">
+        <span class="w-14 h-14 rounded-full border-[5px] border-teal bg-surface flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="font-logo text-[13px] font-extrabold leading-none tracking-tight text-center">
+            <span class="text-brand-pink">Mega</span><span class="text-brand-sky">Fértil</span>
+          </span>
+        </span>
+        <span class="font-caption text-caption text-deep max-w-[125px] leading-snug">
+          Productos para reproducción asistida
+        </span>
+      </a>
+
+      <!-- Menú limpio -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
+        <a href="#inicio" class="font-label text-label-md text-on-surface hover:text-primary px-gutter-xs py-gutter-xs rounded-input transition-colors duration-state-change">Inicio</a>
+        <a href="#categorias" class="font-label text-label-md text-on-surface hover:text-primary px-gutter-xs py-gutter-xs rounded-input transition-colors duration-state-change">Categorías</a>
+        <a href="#manual-cursos" class="font-label text-label-md text-on-surface hover:text-primary px-gutter-xs py-gutter-xs rounded-input transition-colors duration-state-change">Manual y Cursos</a>
+        <a href="https://www.mercadolibre.com.mx/" target="_blank" rel="noopener noreferrer" class="font-label text-label-md text-on-surface hover:text-primary px-gutter-xs py-gutter-xs rounded-input transition-colors duration-state-change inline-flex items-center gap-1">
+          <span>Mercado Libre</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+        </a>
+        <a href="#contacto" class="font-label text-label-md text-on-surface hover:text-primary px-gutter-xs py-gutter-xs rounded-input transition-colors duration-state-change">Contacto</a>
+      </nav>
+
+      <!-- CTA WhatsApp -->
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <a href="https://wa.me/5212213588605?text=Hola%20MegaF%C3%A9rtil%2C%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg py-gutter-sm rounded-button bg-[#1E7E45] text-white font-label text-label-md font-bold hover:bg-[#186839] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+          <span>Cotizar por WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- 2. Hero Section -->
+    <section id="inicio" class="bg-gradient-to-b from-mist to-surface border-b border-outline-variant/40">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-section-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl lg:gap-column-gap">
+          <!-- Propuesta de valor -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-full bg-surface border border-outline-variant">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#1E7E45]" aria-hidden="true"></span>
+              <span class="font-label text-[13px] font-bold uppercase tracking-wider text-deep">
+                Empresa mexicana · Desde el año 2000
+              </span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-primary text-balance">
+              Soluciones clínicas para reproducción asistida
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              Proveemos reactivos estandarizados, criotermos, equipo de laboratorio y capacitación especializada para clínicas de fertilidad, laboratorios de andrología y embriólogos en todo México.
+            </p>
+
+            <!-- Botones de acción -->
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="https://wa.me/5212213588605?text=Hola%20MegaF%C3%A9rtil%2C%20solicito%20cotizaci%C3%B3n%20para%20mi%20laboratorio." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl py-gutter-sm rounded-button bg-[#1E7E45] text-white font-label text-label-lg hover:bg-[#186839] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>Cotizar por WhatsApp</span>
+              </a>
+
+              <a href="https://www.mercadolibre.com.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm min-h-[50px] px-gutter-xl py-gutter-sm rounded-button bg-surface border-2 border-primary text-primary font-label text-label-lg hover:bg-mist focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+                <span>Comprar en Mercado Libre</span>
+              </a>
+            </div>
+
+            <!-- Indicadores de respaldo -->
+            <ul class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-sm pt-gutter-sm">
+              <li class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                <span class="font-label text-label-md text-deep">Rigor científico</span>
+              </li>
+              <li class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_shipping</span>
+                <span class="font-label text-label-md text-deep">Entregas seguras</span>
+              </li>
+              <li class="inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">support_agent</span>
+                <span class="font-label text-label-md text-deep">Asesoría B2B directa</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Imagen científica moderna -->
+          <div class="lg:col-span-6">
+            <div class="bg-surface rounded-hero-card p-gutter-md shadow-[0_18px_50px_rgba(15,76,92,0.14)] border border-outline-variant/60">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxQatnnj2Y8H7Mr2uS4sYEBIYq3ZHaYbp2rYoyHtKPBuXVeaiFWCPuabaDXLn8fdg_u74faF7Ixv6h0hyVsP6Lxyz2vVH2K0ZeU8_yVZoqNyqGTherwmrPzKobl6AuUjWtJclYUJTFdPqO84Anr43GJ3rP0WhkzlZ8c4RkIkDuGgzwILCjEgmkEkJpHvEYq6O7P3CJTowYPZbgX38elYAuvaf7ZoDSHMAmDj_DFv3tQNvZ-PlLKtwGPWuX" alt="Laboratorio clínico de andrología y reproducción asistida equipado con microscopio y reactivos" class="w-full h-[320px] lg:h-[360px] object-cover rounded-panel" data-stitch-original-src="d86affa53916464e===../../images/hero_lab_clinical.jpg">
+              <div class="flex items-center justify-between gap-gutter-md pt-gutter-md px-gutter-xs">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-primary text-[20px]" aria-hidden="true">science</span>
+                  <span class="font-label text-label-md text-deep">Insumos y equipo para andrología</span>
+                </div>
+                <span class="font-caption text-[12px] font-bold px-2.5 py-1 rounded-full bg-mist text-deep">
+                  +25 años
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Barra de categorías visual -->
+    <section id="categorias" class="bg-surface py-section-md">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-deep">Catálogo especializado</span>
+            <h2 class="font-headline text-headline-md-mobile lg:text-[36px] lg:leading-[42px] font-extrabold text-deep">
+              Explora nuestras líneas de productos
+            </h2>
+          </div>
+          <p class="font-body text-body-base text-on-surface-variant max-w-md">
+            Selecciona una categoría para prellenar tu solicitud de cotización con nuestro equipo técnico.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <a href="#contacto" data-quote-product="Espermatobioscopía" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-card bg-surface-variant border border-outline-variant hover:border-primary hover:bg-mist transition-colors duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-mist group-hover:bg-primary text-primary group-hover:text-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">biotech</span>
+            </span>
+            <span class="font-label text-label-md font-bold text-deep leading-snug">Espermatobioscopía</span>
+          </a>
+
+          <a href="#contacto" data-quote-product="Capacitación espermática" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-card bg-surface-variant border border-outline-variant hover:border-primary hover:bg-mist transition-colors duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-mist group-hover:bg-primary text-primary group-hover:text-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">experiment</span>
+            </span>
+            <span class="font-label text-label-md font-bold text-deep leading-snug">Capacitación Espermática</span>
+          </a>
+
+          <a href="#contacto" data-quote-product="Criopreservación" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-card bg-surface-variant border border-outline-variant hover:border-primary hover:bg-mist transition-colors duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-mist group-hover:bg-primary text-primary group-hover:text-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">ac_unit</span>
+            </span>
+            <span class="font-label text-label-md font-bold text-deep leading-snug">Criopreservación</span>
+          </a>
+
+          <a href="#contacto" data-quote-product="Criotermos" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-card bg-surface-variant border border-outline-variant hover:border-primary hover:bg-mist transition-colors duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-mist group-hover:bg-primary text-primary group-hover:text-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+            </span>
+            <span class="font-label text-label-md font-bold text-deep leading-snug">Criotermos</span>
+          </a>
+
+          <a href="#contacto" data-quote-product="Equipo de laboratorio" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-card bg-surface-variant border border-outline-variant hover:border-primary hover:bg-mist transition-colors duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-mist group-hover:bg-primary text-primary group-hover:text-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">precision_manufacturing</span>
+            </span>
+            <span class="font-label text-label-md font-bold text-deep leading-snug">Equipo de Laboratorio</span>
+          </a>
+
+          <a href="#contacto" data-quote-product="Implementos" class="group flex flex-col items-center text-center gap-gutter-sm p-gutter-md rounded-card bg-surface-variant border border-outline-variant hover:border-primary hover:bg-mist transition-colors duration-state-change">
+            <span class="w-12 h-12 rounded-full bg-mist group-hover:bg-primary text-primary group-hover:text-on-primary flex items-center justify-center transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">vaccines</span>
+            </span>
+            <span class="font-label text-label-md font-bold text-deep leading-snug">Implementos</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Productos destacados -->
+    <section id="productos" class="bg-mist/60 py-section-md border-y border-outline-variant/40">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl mb-gutter-xl">
+          <span class="font-label text-label-sm uppercase text-deep">Reactivos de alta precisión</span>
+          <h2 class="font-headline text-headline-md-mobile lg:text-[36px] lg:leading-[42px] font-extrabold text-deep">
+            Productos destacados
+          </h2>
+          <p class="font-body text-body-base text-on-surface-variant">
+            Disponibles bajo cotización directa para clínicas y laboratorios, o compra inmediata en nuestra tienda oficial de Mercado Libre.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl">
+          <!-- Tarjeta 1: Espermavit -->
+          <article class="bg-surface rounded-card border border-outline-variant/70 shadow-[0_10px_30px_rgba(15,76,92,0.08)] overflow-hidden flex flex-col">
+            <div class="bg-mist/50 p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA-BVo204uAVrf6-NsH1nE_54k924xe31xSfChYUyyuHFaRZpPMgiTPGSEd31ynUiDS0aAwTWWkdX70pAblET-FdZOLn2GWQaQwDIqSjnfdBrjWihoI6rKh3BTL52p_ZoLxkcoImqLgU1ztXm8sWyh_fuPolhrircWhh71MzzleZO6okrIyZGi4hjtTzBVUrpEeaRvIqWPwy5iu_g696dsfykWjrRNKbhVaeT7CCxiDhf1mXl3q6iMc7kFj" alt="Reactivo Espermavit de MegaFértil para vitalidad espermática" class="w-full h-[220px] object-cover rounded-input" data-stitch-original-src="bd623343d6aaee9a===../../images/espermavit_bottle.jpg">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-caption text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-mist text-deep">
+                    Espermatobioscopía
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-product-red" aria-hidden="true"></span>
+                </div>
+                <h3 class="font-headline text-[24px] font-extrabold text-deep">Espermavit</h3>
+                <p class="font-body text-body-base text-on-surface-variant">
+                  Coloración vital de eosina-nigrosina formulada para evaluar con exactitud el porcentaje de vitalidad espermática.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <a href="#contacto" data-quote-product="Espermatobioscopía" data-quote-note="Solicito cotización de Espermavit." class="inline-flex items-center justify-center min-h-[46px] px-gutter-md py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-md font-bold hover:opacity-90 transition-colors duration-state-change">
+                  Solicitar cotización
+                </a>
+                <a href="https://www.mercadolibre.com.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-gutter-md py-gutter-sm rounded-button bg-surface border border-outline text-primary font-label text-label-md font-bold hover:bg-mist transition-colors duration-state-change">
+                  <span>Ver en Mercado Libre</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: Espermacon -->
+          <article class="bg-surface rounded-card border border-outline-variant/70 shadow-[0_10px_30px_rgba(15,76,92,0.08)] overflow-hidden flex flex-col">
+            <div class="bg-mist/50 p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKrziJX035l32kxCx1b7G9AuqAhPxshK90AEddg2MMox82y65pAcJDQN7dUBAlt6Pqtb3gFEzeHAIY_GJxj8RAPY6bqQeyB9x-EiyikdFoPiGESkb6ZIGze41UpK434u6nc5sYBgg6Yd8TgTEbHLXFVR1opEuFmFj6hH-W4EtEtdO6DjkuB8KRyJGLswShInjHe_ZLyISmLwJd5xADyw75598th1dkXuqkoHLydMGbeZPqjQVaxsHh4Bf3og" alt="Reactivo Espermacon de MegaFértil para concentración espermática" class="w-full h-[220px] object-cover rounded-input" data-stitch-original-src="8e2604d67f977eb6===../../images/espermacon_bottle.jpg">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-caption text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-mist text-deep">
+                    Espermatobioscopía
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-primary" aria-hidden="true"></span>
+                </div>
+                <h3 class="font-headline text-[24px] font-extrabold text-deep">Espermacon</h3>
+                <p class="font-body text-body-base text-on-surface-variant">
+                  Solución acuosa estandarizada para la inmovilización y evaluación precisa de la concentración espermática.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <a href="#contacto" data-quote-product="Espermatobioscopía" data-quote-note="Solicito cotización de Espermacon." class="inline-flex items-center justify-center min-h-[46px] px-gutter-md py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-md font-bold hover:opacity-90 transition-colors duration-state-change">
+                  Solicitar cotización
+                </a>
+                <a href="https://www.mercadolibre.com.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-gutter-md py-gutter-sm rounded-button bg-surface border border-outline text-primary font-label text-label-md font-bold hover:bg-mist transition-colors duration-state-change">
+                  <span>Ver en Mercado Libre</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: Espermaform -->
+          <article class="bg-surface rounded-card border border-outline-variant/70 shadow-[0_10px_30px_rgba(15,76,92,0.08)] overflow-hidden flex flex-col">
+            <div class="bg-mist/50 p-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBaJcWH1aDDkAsTPCXpB4-8MGDCW5X9xyQi_sU3CABBaaY_0esXJr3VZdcYWf8tuAe6lO-E_KPCzL1jpSxdT_WLR2Lap7YyuNogN7X_oyPMFUExTYBjishXrxQLqLbKo83moMsC6DARzqAsdY2ODiVo8tqd_PAlK_CmU8lHeECmtTFgbrMlxaysS3SAHLdHdRxTETv0_2USZpkbl9tSNo2sb9_465631BQSFc8ItzotRi8tnYLWuKquLBagbb4" alt="Reactivo Espermaform de MegaFértil para morfología espermática" class="w-full h-[220px] object-cover rounded-input" data-stitch-original-src="5e2699b535fce5e3===../../images/espermaform_bottle.jpg">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-caption text-[12px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-mist text-deep">
+                    Espermatobioscopía
+                  </span>
+                  <span class="w-3 h-3 rounded-full bg-product-green" aria-hidden="true"></span>
+                </div>
+                <h3 class="font-headline text-[24px] font-extrabold text-deep">Espermaform</h3>
+                <p class="font-body text-body-base text-on-surface-variant">
+                  Colorante diferencial de alta definición diseñado para el análisis detallado de la morfología espermática.
+                </p>
+              </div>
+              <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant/60">
+                <a href="#contacto" data-quote-product="Espermatobioscopía" data-quote-note="Solicito cotización de Espermaform." class="inline-flex items-center justify-center min-h-[46px] px-gutter-md py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-md font-bold hover:opacity-90 transition-colors duration-state-change">
+                  Solicitar cotización
+                </a>
+                <a href="https://www.mercadolibre.com.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-gutter-md py-gutter-sm rounded-button bg-surface border border-outline text-primary font-label text-label-md font-bold hover:bg-mist transition-colors duration-state-change">
+                  <span>Ver en Mercado Libre</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Sección de Manual y Cursos -->
+    <section id="manual-cursos" class="bg-surface py-section-md">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg">
+        <div class="bg-mist rounded-hero-card p-gutter-lg lg:p-gutter-xl border border-outline-variant/60 grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <div class="lg:col-span-5">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBphvQMV6Bb7ANNUqt_Mzlqw0PbXyXnASPS4gLWEglyx67d1zQxWXZAZVmwC2TWp_ls8RxSLCVRp8YUa0ugt_6_04F7A9SV9WBZRMdd6kFipRdtFyOIxOHIlivQ1Ds3jPB22blkvX4bFa7YLX6wXM1gpL1-3ivC34TpFcMRGFv92wh0s0YVe8a7Vi4-3VYNi6fCvEnDIp0NU98c9pVoQ2Qzw1g6_rzws9TkvJpOEmy3NZCymo7um42RYlO_5j5p" alt="Manual para el análisis del semen humano y material de capacitación especializada" class="w-full h-[280px] lg:h-[320px] object-cover rounded-panel shadow-[0_10px_30px_rgba(15,76,92,0.12)]" data-stitch-original-src="d9bd1c7b8c7ae1cc===../../images/manual_semen_humano.jpg">
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+            <span class="font-label text-label-sm uppercase text-deep">
+              Formación y referencia clínica
+            </span>
+            <h2 class="font-headline text-headline-md-mobile lg:text-[36px] lg:leading-[42px] font-extrabold text-deep text-balance">
+              Manual para el análisis del semen humano y capacitación especializada
+            </h2>
+            <p class="font-body text-body-base text-on-surface-variant text-pretty">
+              Fortalece los protocolos de tu laboratorio con nuestro manual técnico de consulta y cursos prácticos impartidos para embriólogos, químicos y especialistas en andrología.
+            </p>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm pt-gutter-xs">
+              <li class="inline-flex items-center gap-2 font-label text-label-md text-deep">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span>Criterios estandarizados</span>
+              </li>
+              <li class="inline-flex items-center gap-2 font-label text-label-md text-deep">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span>Talleres teórico-prácticos</span>
+              </li>
+              <li class="inline-flex items-center gap-2 font-label text-label-md text-deep">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span>Control de calidad en laboratorio</span>
+              </li>
+              <li class="inline-flex items-center gap-2 font-label text-label-md text-deep">
+                <span class="material-symbols-outlined text-[#1E7E45] text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+                <span>Envío del manual a todo México</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+              <a href="#contacto" data-quote-product="Manual o cursos" data-quote-note="Solicito informes sobre el Manual para el análisis del semen humano y próximos cursos." class="inline-flex items-center justify-center gap-2 min-h-[48px] px-gutter-xl py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+                <span>Solicitar informes</span>
+              </a>
+              <a href="https://wa.me/5212213588605?text=Hola%20MegaF%C3%A9rtil%2C%20solicito%20informes%20sobre%20el%20Manual%20y%20cursos." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-gutter-lg py-gutter-sm rounded-button bg-[#1E7E45] text-white font-label text-label-md font-bold hover:bg-[#186839] transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span>Preguntar por WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Bloque de confianza e impacto en RRSS -->
+    <section id="comunidad" class="bg-deep text-on-deep py-section-md">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg flex flex-col gap-gutter-xl">
+        <!-- Indicadores de trayectoria -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-sm uppercase text-teal">Respaldo institucional</span>
+            <h2 class="font-headline text-headline-md-mobile lg:text-[36px] lg:leading-[42px] font-extrabold text-on-deep">
+              Más de 25 años impulsando la medicina reproductiva
+            </h2>
+            <p class="font-body text-body-base text-mist">
+              Compartimos contenido técnico, actualizaciones científicas y guías prácticas para nuestra comunidad de especialistas en toda Latinoamérica.
+            </p>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-3 gap-gutter-md">
+            <div class="bg-surface/10 border border-teal/40 rounded-card p-gutter-md text-center">
+              <p class="font-display text-[32px] font-extrabold text-on-deep leading-none">+25</p>
+              <p class="font-label text-[13px] text-mist mt-2">Años de experiencia</p>
+            </div>
+            <div class="bg-surface/10 border border-teal/40 rounded-card p-gutter-md text-center">
+              <p class="font-display text-[32px] font-extrabold text-on-deep leading-none">2000</p>
+              <p class="font-label text-[13px] text-mist mt-2">Año de fundación</p>
+            </div>
+            <div class="bg-surface/10 border border-teal/40 rounded-card p-gutter-md text-center">
+              <p class="font-display text-[32px] font-extrabold text-on-deep leading-none">100%</p>
+              <p class="font-label text-[13px] text-mist mt-2">Enfoque clínico B2B</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vista previa tipo feed de contenido educativo en RRSS -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg">
+          <article class="bg-surface text-on-surface rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between text-[13px] font-label text-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5 font-bold text-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+                  <span>Protocolo Clínico</span>
+                </span>
+                <span>@megafertil</span>
+              </div>
+              <h3 class="font-headline text-[18px] font-bold text-deep">
+                Claves para estandarizar el conteo espermático en laboratorio
+              </h3>
+              <p class="font-body text-[15px] text-on-surface-variant">
+                Recomendaciones de dilución, tiempo de lectura y control de temperatura con Espermacon para reducir variabilidad.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60">
+              <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="font-label text-[14px] font-bold text-primary hover:underline">Seguir en Instagram</a>
+              <button type="button" data-share-post="Claves para estandarizar el conteo espermático" class="inline-flex items-center gap-1 font-label text-[13px] font-semibold text-deep hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                <span>Compartir</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface text-on-surface rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between text-[13px] font-label text-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5 font-bold text-[#1E7E45]">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ac_unit</span>
+                  <span>Criopreservación</span>
+                </span>
+                <span>@megafertil</span>
+              </div>
+              <h3 class="font-headline text-[18px] font-bold text-deep">
+                Mantenimiento preventivo de criotermos y niveles de nitrógeno
+              </h3>
+              <p class="font-body text-[15px] text-on-surface-variant">
+                Checklist semanal para clínicas de fertilidad que resguardan muestras biológicas de alto valor.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60">
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="font-label text-[14px] font-bold text-primary hover:underline">Seguir en Facebook</a>
+              <button type="button" data-share-post="Mantenimiento preventivo de criotermos" class="inline-flex items-center gap-1 font-label text-[13px] font-semibold text-deep hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                <span>Compartir</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="bg-surface text-on-surface rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between text-[13px] font-label text-on-surface-variant">
+                <span class="inline-flex items-center gap-1.5 font-bold text-deep">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+                  <span>Comunidad Académica</span>
+                </span>
+                <span>@megafertil</span>
+              </div>
+              <h3 class="font-headline text-[18px] font-bold text-deep">
+                Nuevas fechas de capacitación en análisis seminal humano
+              </h3>
+              <p class="font-body text-[15px] text-on-surface-variant">
+                Conoce los próximos seminarios dirigidos a embriólogos y personal técnico de nuevo ingreso.
+              </p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/60">
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="font-label text-[14px] font-bold text-primary hover:underline">Seguir en LinkedIn</a>
+              <button type="button" data-share-post="Nuevas fechas de capacitación en análisis seminal" class="inline-flex items-center gap-1 font-label text-[13px] font-semibold text-deep hover:text-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+                <span>Compartir</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contacto y cotización -->
+    <section id="contacto" class="bg-mist text-on-mist py-section-md">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl mb-gutter-xl">
+          <span class="font-label text-label-sm uppercase text-deep">Atención comercial B2B</span>
+          <h2 class="font-headline text-headline-md-mobile lg:text-[36px] lg:leading-[42px] font-extrabold text-deep">
+            Solicita tu cotización
+          </h2>
+          <p class="font-body text-body-base text-on-surface-variant">
+            Cuéntanos qué insumos o equipos requiere tu clínica y nuestro equipo en Puebla te responderá a la brevedad.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Formulario -->
+          <div class="lg:col-span-7 bg-surface text-on-surface rounded-card p-gutter-lg sm:p-gutter-xl shadow-[0_10px_30px_rgba(15,76,92,0.10)]">
+            <form id="quote-form" class="flex flex-col gap-gutter-md" novalidate>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="nombre" class="font-label text-label-md text-on-surface">Nombre o clínica / laboratorio</label>
+                <input id="nombre" name="nombre" type="text" required placeholder="Dra. Sofía Hernández / Laboratorio Clínico" class="w-full min-h-[48px] px-gutter-md py-[10px] rounded-input border-[1.5px] border-outline bg-surface text-on-surface font-body text-body-base focus:border-primary focus:ring-0">
+                <span id="nombre-error" hidden role="alert" class="font-body text-[14px] text-error">Por favor ingresa tu nombre o clínica.</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="correo" class="font-label text-label-md text-on-surface">Correo electrónico</label>
+                  <input id="correo" name="correo" type="email" required placeholder="laboratorio@clinica.mx" class="w-full min-h-[48px] px-gutter-md py-[10px] rounded-input border-[1.5px] border-outline bg-surface text-on-surface font-body text-body-base focus:border-primary focus:ring-0">
+                  <span id="correo-error" hidden role="alert" class="font-body text-[14px] text-error">Ingresa un correo válido.</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="telefono" class="font-label text-label-md text-on-surface">Teléfono / WhatsApp</label>
+                  <input id="telefono" name="telefono" type="tel" placeholder="222 000 0000" class="w-full min-h-[48px] px-gutter-md py-[10px] rounded-input border-[1.5px] border-outline bg-surface text-on-surface font-body text-body-base focus:border-primary focus:ring-0">
+                </div>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="interes" class="font-label text-label-md text-on-surface">Línea o producto de interés</label>
+                <select id="interes" name="interes" class="w-full min-h-[48px] px-gutter-md py-[10px] rounded-input border-[1.5px] border-outline bg-surface text-on-surface font-body text-body-base focus:border-primary focus:ring-0">
+                  <option value="Espermatobioscopía">Espermatobioscopía (Espermavit, Espermacon, Espermaform)</option>
+                  <option value="Capacitación espermática">Capacitación Espermática</option>
+                  <option value="Criopreservación">Criopreservación</option>
+                  <option value="Criotermos">Criotermos</option>
+                  <option value="Equipo de laboratorio">Equipo de Laboratorio</option>
+                  <option value="Implementos">Implementos</option>
+                  <option value="Manual o cursos">Manual y Cursos especializados</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="comentarios" class="font-label text-label-md text-on-surface">Comentarios</label>
+                <textarea id="comentarios" name="comentarios" rows="3" placeholder="Indícanos productos, cantidades aproximadas o ciudad de envío." class="w-full px-gutter-md py-[10px] rounded-input border-[1.5px] border-outline bg-surface text-on-surface font-body text-body-base focus:border-primary focus:ring-0"></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <button type="submit" class="inline-flex items-center justify-center min-h-[48px] px-gutter-xl py-gutter-sm rounded-button bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change">
+                  Enviar solicitud
+                </button>
+                <a href="https://wa.me/5212213588605" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 min-h-[48px] px-gutter-lg py-gutter-sm rounded-button bg-[#1E7E45] text-white font-label text-label-md font-bold hover:bg-[#186839] transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                  <span>Cotizar por WhatsApp</span>
+                </a>
+              </div>
+
+              <div id="quote-success" hidden role="status" class="rounded-input bg-mist border border-teal p-gutter-md text-deep font-body text-body-base">
+                Solicitud recibida. Nuestro equipo de ventas en Puebla te contactará a la brevedad.
+              </div>
+            </form>
+          </div>
+
+          <!-- Datos de contacto Puebla -->
+          <aside class="lg:col-span-5 bg-surface text-on-surface rounded-card p-gutter-lg sm:p-gutter-xl shadow-[0_10px_30px_rgba(15,76,92,0.10)] flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-deep">Sucursal Puebla</h3>
+              <p class="font-body text-body-base text-on-surface-variant">
+                16 Sur 3902 Int 102 B, Puebla, México
+              </p>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-deep">Informes y ventas</h3>
+              <ul class="flex flex-col gap-gutter-xs font-body text-body-base text-on-surface">
+                <li>
+                  <span class="font-semibold">Teléfono:</span>
+                  <a href="tel:012227989200" class="text-primary underline underline-offset-2 hover:opacity-80">01 222 798 9200</a>
+                </li>
+                <li>
+                  <span class="font-semibold">WhatsApp:</span>
+                  <a href="https://wa.me/5212213588605" target="_blank" rel="noopener noreferrer" class="text-[#1E7E45] font-bold underline underline-offset-2 hover:opacity-80">221 358 8605</a>
+                </li>
+                <li>
+                  <span class="font-semibold">Correo:</span>
+                  <a href="mailto:ventas@megafertil.com" class="text-primary underline underline-offset-2 hover:opacity-80">ventas@megafertil.com</a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-deep">Horario de atención</h3>
+              <p class="font-body text-body-base text-on-surface-variant">
+                Lunes a viernes de 9:00 a 17:00 h · Sábados de 9:00 a 14:00 h
+              </p>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm">
+              <h3 class="font-headline text-headline-sm text-deep">Canales oficiales</h3>
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a href="https://www.mercadolibre.com.mx/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-button bg-mist text-deep font-label text-[14px] font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span>
+                  <span>Mercado Libre</span>
+                </a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-button bg-mist text-deep font-label text-[14px] font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>Facebook</span>
+                </a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-button bg-mist text-deep font-label text-[14px] font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>Instagram</span>
+                </a>
+                <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-button bg-mist text-deep font-label text-[14px] font-bold hover:bg-primary hover:text-on-primary transition-colors">
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-teal text-on-teal pb-24">
+    <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <p class="font-body text-[14px] font-semibold text-on-teal">
+        MEGAFÉRTIL | © 2000–2026 Derechos reservados · Puebla, México
+      </p>
+      <div class="flex flex-wrap items-center gap-gutter-lg">
+        <a href="#inicio" class="font-body text-[14px] font-semibold text-on-teal hover:underline">Inicio</a>
+        <a href="#productos" class="font-body text-[14px] font-semibold text-on-teal hover:underline">Productos</a>
+        <a href="#manual-cursos" class="font-body text-[14px] font-semibold text-on-teal hover:underline">Manual y Cursos</a>
+        <a href="#contacto" class="font-body text-[14px] font-semibold text-on-teal underline underline-offset-4">Aviso de privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante persistente de WhatsApp -->
+  <a href="https://wa.me/5212213588605?text=Hola%20MegaF%C3%A9rtil%2C%20me%20gustar%C3%ADa%20cotizar." target="_blank" rel="noopener noreferrer" aria-label="Cotizar por WhatsApp" class="fixed bottom-6 right-6 z-50 inline-flex items-center gap-2.5 min-h-[54px] px-5 py-3 rounded-full bg-[#1E7E45] text-white font-label text-label-md font-bold shadow-[0_14px_34px_rgba(15,76,92,0.28)] hover:bg-[#186839] focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-primary focus-visible:outline-offset-2 transition-colors duration-state-change">
+    <span class="material-symbols-outlined text-[24px]" aria-hidden="true">chat</span>
+    <span>WhatsApp</span>
+  </a>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-quote-product]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var select = document.getElementById('interes');
+          var note = document.getElementById('comentarios');
+          if (select) select.value = el.getAttribute('data-quote-product');
+          if (note && el.getAttribute('data-quote-note')) {
+            note.value = el.getAttribute('data-quote-note');
+          }
+        });
+      });
+
+      var quoteForm = document.getElementById('quote-form');
+      if (quoteForm) {
+        quoteForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var nombre = document.getElementById('nombre');
+          var correo = document.getElementById('correo');
+          var nombreErr = document.getElementById('nombre-error');
+          var correoErr = document.getElementById('correo-error');
+          var successBox = document.getElementById('quote-success');
+          var valid = true;
+
+          if (!nombre.value.trim()) {
+            nombreErr.hidden = false;
+            valid = false;
+          } else {
+            nombreErr.hidden = true;
+          }
+
+          if (!correo.value.trim() || correo.value.indexOf('@') === -1) {
+            correoErr.hidden = false;
+            valid = false;
+          } else {
+            correoErr.hidden = true;
+          }
+
+          if (valid) {
+            successBox.hidden = false;
+            quoteForm.reset();
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

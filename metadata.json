@@ -1,0 +1,6 @@
+{
+  "name": "MegaFértil · Soluciones para reproducción asistida",
+  "description": "Proveemos reactivos estandarizados, criotermos, equipo de laboratorio y capacitación especializada para clínicas de fertilidad, andrología y embriólogos en México.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
